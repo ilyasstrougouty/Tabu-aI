@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.pydeps/
+.venv/
+__pycache__/
+.pytest_cache/
+.tabutune/
+tmp/
+*.log
+.env
+.env.*
+.vercel/
+Presentation/
+.tabu-slides/
+*.zip

@@ -1,0 +1,15 @@
+# N'envoyer que les sources nécessaires. Les CSV et modèles locaux restent hors de l'image.
+**
+!package.json
+!package-lock.json
+!index.html
+!vite.config.js
+!src/
+!src/**
+!public/
+!public/**
+!requirements.txt
+!server.py
+!engine.py
+!benchmark.py
+!mlflow_tracking.py
