@@ -1,8 +1,12 @@
 # Tabu AI
 
-Projet académique du module d’optimisation combinatoire et heuristique, réalisé par Ilyass Trougouty, Aymane Ouabdelmoumen, Amine Oubouisk, Maafi Mouad et Abdallah Hamzane.
+Tabu AI permet de régler les hyperparamètres d’un modèle, de suivre la **recherche tabou en 3D** et de comparer ses résultats à ceux d’une recherche aléatoire ou sur grille, à budget égal.
 
-Application locale en français pour régler des hyperparamètres, suivre les décisions de Tabu Search en 3D et comparer les résultats à budget égal. L’interface reprend les panneaux côte à côte de [GitButler Desktop](https://gitbutler.com/desktop) et la [palette de Sequence publiée par Refero](https://styles.refero.design/style/5b188bcc-95f6-45b4-b0af-1c78e2ef05f2).
+[![Démonstration de Tabu AI sur Digits. En 36 essais, la proportion de chiffres bien classés en validation passe de 72,50 % à 96,39 %. Le score du test final est de 98,33 %.](docs/media/tabu-ai.gif)](https://raw.githubusercontent.com/ilyasstrougouty/Tabu-aI/main/Tabu-AI-10s.mp4)
+
+[Vidéo avec son (MP4, 10 s, 1080p)](https://raw.githubusercontent.com/ilyasstrougouty/Tabu-aI/main/Tabu-AI-10s.mp4) · [Installation](#réinstaller-depuis-les-sources) · [Première expérience](#faire-une-expérience) · [Lecture des scores](#interpréter-les-scores)
+
+Projet académique du module d’optimisation combinatoire et heuristique, réalisé par **Ilyass Trougouty**, **Aymane Ouabdelmoumen**, **Amine Oubouisk**, **Maafi Mouad** et **Abdallah Hamzane**.
 
 ## Déployer sur Render et Vercel
 
@@ -15,7 +19,7 @@ Application locale en français pour régler des hyperparamètres, suivre les d�
 
 ## Lancer sur cette machine
 
-Ouvrez [Tabu AI](http://127.0.0.1:8096). Si le serveur est arrêté, double-cliquez sur **TabuTune.cmd** depuis ce dossier sous Windows, ou lancez `python start.py`. Le dossier `dist` contient déjà l’interface compilée. La documentation interactive de l’API est disponible sur [Swagger UI](http://127.0.0.1:8096/docs).
+Après avoir cloné le dépôt, suivez les [étapes d’installation](#réinstaller-depuis-les-sources) pour compiler l’interface et démarrer le serveur. Ouvrez ensuite [Tabu AI](http://127.0.0.1:8096). Pour les lancements suivants, exécutez `.\.venv\Scripts\python.exe start.py` sous Windows. La documentation interactive de l’API est disponible sur [Swagger UI](http://127.0.0.1:8096/docs).
 
 Sur la page d’accueil, cliquez sur **Explorer le projet** pour accéder au [tableau de bord](http://127.0.0.1:8096/#experience). Cliquez sur le logo Tabu AI pour revenir à la présentation. Le relief animé de l’accueil illustre la recherche et ne représente pas les résultats d’une expérience.
 
@@ -84,3 +88,7 @@ docker run --rm -p 127.0.0.1:8096:8096 -v tabutune-data:/data tabutune
 ```
 
 L’application est destinée à un usage local. Elle ne fournit pas d’authentification multiutilisateur, de déploiement automatique des modèles ou de suivi matériel GPU.
+
+## Crédits visuels
+
+L’interface reprend les panneaux côte à côte de [GitButler Desktop](https://gitbutler.com/desktop) et la [palette de Sequence publiée par Refero](https://styles.refero.design/style/5b188bcc-95f6-45b4-b0af-1c78e2ef05f2).
