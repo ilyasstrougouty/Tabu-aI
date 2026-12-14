@@ -6,7 +6,7 @@ Application locale en français pour régler des hyperparamètres, suivre les d�
 
 1. Sur Render, créez un service Web Docker à la racine du dépôt. Définissez `PORT=8096`, gardez une seule instance et montez un disque persistant sur `/data` pour conserver les fichiers et la base SQLite. Le disque nécessite une offre payante.
 2. Vérifiez que `/api/bootstrap` sur le domaine Render renvoie du JSON. Le conteneur sert aussi l’interface complète.
-3. Sur Vercel, importez le dépôt à la racine avec le préréglage Vite. Avant le déploiement, définissez `API_ORIGIN` sur l’origine HTTPS du service Render, sans chemin ni suffixe `/api`. Redéployez après chaque changement de cette variable.
+3. Sur Vercel, importez le dépôt à la racine avec le préréglage Vite. Le fichier `vercel.json` redirige les requêtes de l’API vers `https://tabu-ai.onrender.com`. Si le domaine Render change, modifiez la destination dans ce fichier et redéployez.
 4. Vérifiez que `/api/bootstrap` sur le domaine Vercel renvoie aussi du JSON.
 
 **Accès partagé** — L’application ne demande aucune authentification. Protégez les deux domaines avant de partager des données ou d’ouvrir le service au public. Les visiteurs peuvent lancer des calculs et supprimer des expériences.
