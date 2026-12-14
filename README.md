@@ -1,29 +1,22 @@
 # Tabu AI
 
+**[Ouvrir Tabu AI en ligne](https://tabu-a-i.vercel.app/)** · [Accéder directement au tableau de bord](https://tabu-a-i.vercel.app/#experience)
+
 Tabu AI permet de régler les hyperparamètres d’un modèle, de suivre la **recherche tabou en 3D** et de comparer ses résultats à ceux d’une recherche aléatoire ou sur grille, à budget égal.
 
 [![Démonstration de Tabu AI sur Digits. En 36 essais, la proportion de chiffres bien classés en validation passe de 72,50 % à 96,39 %. Le score du test final est de 98,33 %.](docs/media/tabu-ai.gif)](https://raw.githubusercontent.com/ilyasstrougouty/Tabu-aI/main/Tabu-AI-10s.mp4)
 
-[Vidéo avec son (MP4, 10 s, 1080p)](https://raw.githubusercontent.com/ilyasstrougouty/Tabu-aI/main/Tabu-AI-10s.mp4) · [Installation](#réinstaller-depuis-les-sources) · [Première expérience](#faire-une-expérience) · [Lecture des scores](#interpréter-les-scores)
+[Vidéo avec son (MP4, 10 s, 1080p)](https://raw.githubusercontent.com/ilyasstrougouty/Tabu-aI/main/Tabu-AI-10s.mp4) · [Première expérience](#faire-une-expérience) · [Lecture des scores](#interpréter-les-scores) · [Installation locale](#installation-locale)
 
 Projet académique du module d’optimisation combinatoire et heuristique, réalisé par **Ilyass Trougouty**, **Aymane Ouabdelmoumen**, **Amine Oubouisk**, **Maafi Mouad** et **Abdallah Hamzane**.
 
-## Déployer sur Render et Vercel
+## Essayer Tabu AI
 
-1. Sur Render, créez un service Web Docker à la racine du dépôt. Définissez `PORT=8096`, gardez une seule instance et montez un disque persistant sur `/data` pour conserver les fichiers et la base SQLite. Le disque nécessite une offre payante.
-2. Vérifiez que `/api/bootstrap` sur le domaine Render renvoie du JSON. Le conteneur sert aussi l’interface complète.
-3. Sur Vercel, importez le dépôt à la racine avec le préréglage Vite. Le fichier `vercel.json` redirige les requêtes de l’API vers `https://tabu-ai.onrender.com`. Si le domaine Render change, modifiez la destination dans ce fichier et redéployez.
-4. Vérifiez que `/api/bootstrap` sur le domaine Vercel renvoie aussi du JSON.
+Cliquez sur **Explorer le projet** pour ouvrir le tableau de bord. Pour reproduire la démonstration, créez une **Nouvelle expérience** et conservez les réglages par défaut. Sélectionnez **Lancer la recherche** pour suivre les 36 essais en 3D.
 
-**Accès partagé** — L’application ne demande aucune authentification. Protégez les deux domaines avant de partager des données ou d’ouvrir le service au public. Les visiteurs peuvent lancer des calculs et supprimer des expériences.
+La version en ligne partage l’historique entre les visiteurs. Utilisez les jeux de données intégrés pour vos essais et réservez les CSV confidentiels à une [installation locale](#installation-locale).
 
-## Lancer sur cette machine
-
-Après avoir cloné le dépôt, suivez les [étapes d’installation](#réinstaller-depuis-les-sources) pour compiler l’interface et démarrer le serveur. Ouvrez ensuite [Tabu AI](http://127.0.0.1:8096). Pour les lancements suivants, exécutez `.\.venv\Scripts\python.exe start.py` sous Windows. La documentation interactive de l’API est disponible sur [Swagger UI](http://127.0.0.1:8096/docs).
-
-Sur la page d’accueil, cliquez sur **Explorer le projet** pour accéder au [tableau de bord](http://127.0.0.1:8096/#experience). Cliquez sur le logo Tabu AI pour revenir à la présentation. Le relief animé de l’accueil illustre la recherche et ne représente pas les résultats d’une expérience.
-
-Au premier démarrage, Tabu AI entraîne un Random Forest sur **Digits**, un jeu de 1 797 images de chiffres manuscrits réparties en dix classes. Pour la régression, sélectionnez **Friedman 1 (synthétique)**. Sa cible dépend de cinq variables sur dix, avec des interactions non linéaires et du bruit. Les deux exemples fonctionnent hors ligne. Iris, Wine et Diabetes restent disponibles.
+**Digits** contient 1 797 images de chiffres manuscrits réparties en dix classes. Pour la régression, sélectionnez **Friedman 1 (synthétique)**. Sa cible dépend de cinq variables sur dix, avec des interactions non linéaires et du bruit. Iris, Wine et Diabetes restent disponibles.
 
 Avec les paramètres par défaut (36 essais, graine 849), la précision globale sur Digits passe de 72,50 % à 96,39 % en validation. Sur Friedman 1, la RMSE passe de 3,445 à 2,132. Le gain affiché se mesure depuis le premier essai, qui démarre ici avec une profondeur maximale de 2. Il dépend du point de départ. Le test final porte sur des données distinctes et peut évoluer différemment. Pour vérifier la stabilité, changez la graine ou augmentez les répétitions dans les paramètres avancés.
 
@@ -55,9 +48,9 @@ Accuracy, Precision, Recall, F1 et R² sont à maximiser. Precision, Recall et F
 
 Chaque installation conserve les CSV, les modèles et la base SQLite dans `.tabutune`. La variable `TABUTUNE_DATA_DIR` permet de déplacer ce répertoire. Supprimer une expérience retire son historique et ses modèles locaux. Les CSV importés restent disponibles. Protégez ces fichiers et ne chargez que des modèles Joblib de confiance. [Le suivi MLflow](MLFLOW.md) est facultatif et désactivé par défaut.
 
-## Réinstaller depuis les sources
+## Installation locale
 
-Environnement testé avec Python 3.11 et Node.js 22.19 sous Windows. Depuis PowerShell, dans le dossier décompressé, les commandes suivantes créent un environnement isolé et reconstruisent l’interface.
+Cette étape est facultative. Pour exécuter Tabu AI sur votre ordinateur, ouvrez PowerShell dans le dossier du dépôt. Les commandes suivantes ont été testées sous Windows avec Python 3.11 et Node.js 22.19.
 
 ```powershell
 python -m venv .venv
@@ -66,6 +59,8 @@ npm ci
 npm run build
 .\.venv\Scripts\python.exe start.py
 ```
+
+Ouvrez [Tabu AI en local](http://127.0.0.1:8096) ou consultez la [documentation de l’API](http://127.0.0.1:8096/docs). Pour les lancements suivants, exécutez `.\.venv\Scripts\python.exe start.py`.
 
 En développement, `npm run dev` lance Vite avec un proxy vers l’API sur le port 8096. Un seul processus serveur doit utiliser le même répertoire de données. Les expériences sont mises en file et les entraînements s’exécutent en série. L’arrêt du serveur interrompt les travaux en cours.
 
@@ -86,8 +81,6 @@ Les tests d’interface utilisent Chrome installé localement et une base tempor
 docker build -t tabutune .
 docker run --rm -p 127.0.0.1:8096:8096 -v tabutune-data:/data tabutune
 ```
-
-L’application est destinée à un usage local. Elle ne fournit pas d’authentification multiutilisateur, de déploiement automatique des modèles ou de suivi matériel GPU.
 
 ## Crédits visuels
 
