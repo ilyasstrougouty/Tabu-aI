@@ -35,6 +35,9 @@ try {
   const click = async (name) => page.getByRole('button', { name, exact: true }).click()
   const complete = () => page.locator('.completed').first().waitFor({ timeout: 40000 })
   await page.goto(root)
+  await page.getByRole('heading', { name: 'Bienvenue sur Tabu AI' }).waitFor()
+  assert.equal(await page.locator('.introTeam li').count(), 5)
+  await page.getByRole('link', { name: 'Explorer le projet' }).click()
   await complete()
   await page.locator('.tt-peak').waitFor()
   await page.evaluate(() => document.fonts.ready)
@@ -102,7 +105,7 @@ try {
       return mode === 'webgl2' ? null : getContext.call(this, mode, ...args)
     }
   })
-  await fallback.goto(root)
+  await fallback.goto(root + '/#experience')
   await fallback.locator('.tt-peak').waitFor()
   await fallback.evaluate(() => document.fonts.ready)
   await dragCheck(fallback, 'fallback')

@@ -248,6 +248,8 @@ header,
   background: var(--panel);
 }
 .brand {
+  color: inherit;
+  text-decoration: none;
   font-size: 18px;
   font-weight: 665;
   letter-spacing: -0.7px;

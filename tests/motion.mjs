@@ -91,7 +91,7 @@ try {
   const launch = page.locator('.launch')
   const cell = page.locator('.tt-winning-cell')
   const noMotion = { launch: 0, digits: [], winners: [] }
-  await page.goto(root)
+  await page.goto(root + '/#experience')
   await page.locator('.completed').waitFor()
   await cell.waitFor()
   assert.equal(await cell.getAttribute('data-trial'), String(saved.result.runs[0].best.index))

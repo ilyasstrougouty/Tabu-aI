@@ -1,4 +1,6 @@
-# TabuTune AI
+# Tabu AI
+
+Projet académique du module d’optimisation combinatoire et heuristique, réalisé par Ilyass Trougouty, Aymane Ouabdelmoumen, Amine Oubouisk, Maafi Mouad et Abdallah Hamzane.
 
 Application locale en français pour régler des hyperparamètres, suivre les décisions de Tabu Search en 3D et comparer les résultats à budget égal. L’interface reprend les panneaux côte à côte de [GitButler Desktop](https://gitbutler.com/desktop) et la [palette de Sequence publiée par Refero](https://styles.refero.design/style/5b188bcc-95f6-45b4-b0af-1c78e2ef05f2).
 
@@ -13,7 +15,9 @@ Application locale en français pour régler des hyperparamètres, suivre les d�
 
 ## Lancer sur cette machine
 
-Ouvrez [TabuTune AI](http://127.0.0.1:8096). Si le serveur est arrêté, double-cliquez sur **TabuTune.cmd** depuis ce dossier sous Windows, ou lancez `python start.py`. Le dossier `dist` contient déjà l’interface compilée. La documentation interactive de l’API est disponible sur [Swagger UI](http://127.0.0.1:8096/docs).
+Ouvrez [Tabu AI](http://127.0.0.1:8096). Si le serveur est arrêté, double-cliquez sur **TabuTune.cmd** depuis ce dossier sous Windows, ou lancez `python start.py`. Le dossier `dist` contient déjà l’interface compilée. La documentation interactive de l’API est disponible sur [Swagger UI](http://127.0.0.1:8096/docs).
+
+Sur la page d’accueil, cliquez sur **Explorer le projet** pour accéder au [tableau de bord](http://127.0.0.1:8096/#experience). Cliquez sur le logo Tabu AI pour revenir à la présentation. Le relief animé de l’accueil illustre la recherche et ne représente pas les résultats d’une expérience.
 
 Au premier démarrage, Tabu AI entraîne un Random Forest sur **Digits**, un jeu de 1 797 images de chiffres manuscrits réparties en dix classes. Pour la régression, sélectionnez **Friedman 1 (synthétique)**. Sa cible dépend de cinq variables sur dix, avec des interactions non linéaires et du bruit. Les deux exemples fonctionnent hors ligne. Iris, Wine et Diabetes restent disponibles.
 

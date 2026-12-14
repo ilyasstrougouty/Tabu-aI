@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
+import { Welcome } from './Welcome'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import {
@@ -96,6 +98,22 @@ function advance(previous, run) {
 }
 
 function App() {
+  const [welcome, setWelcome] = useState(() => location.hash !== '#experience')
+  useEffect(() => {
+    function navigate() {
+      const home = location.hash !== '#experience'
+      const switchPage = () => {
+        flushSync(() => setWelcome(home))
+        window.scrollTo(0, 0)
+        document.querySelector(home ? '.introLink' : '.top .brand')?.focus({ preventScroll: true })
+      }
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.startViewTransition(switchPage)
+      else switchPage()
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
   const [catalog, setCatalog] = useState(null),
     [cfg, setCfg] = useState(null)
   const [{ run, record, revealWinner }, setSnapshot] = useState({ run: null }),
@@ -192,6 +210,7 @@ function App() {
     window.addEventListener('keydown', esc)
     return () => window.removeEventListener('keydown', esc)
   }, [modal])
+  if (welcome) return <Welcome />
   if (loading || error)
     return (
       <div className="startup">
@@ -316,10 +335,10 @@ function App() {
   return (
     <>
       <div className="top">
-        <div className="brand">
+        <a className="brand" href="#" aria-label="Retour à l’accueil">
           <img src="/mark.svg" alt="" />
           Tabu <em>AI</em>
-        </div>
+        </a>
         <div className="crumb">
           <button onClick={history}>
             <FlaskConical size={15} />
